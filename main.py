@@ -103,6 +103,51 @@ requetes = [
       END AS TypeCompte
     FROM raw_fec
     ORDER BY CompteNum;
+    """,
+    """
+    CREATE OR REPLACE VIEW Balance AS
+    SELECT 
+      CompteNum,
+      ROUND(SUM(Debit)) AS Debit,
+      ROUND(SUM(CREDIT), 2) AS Credit,
+      ROUND(SUM(Solde), 2) AS Solde,
+    FROM raw_fec
+    LEFT JOIN pcg
+    USING (CompteNum)
+    GROUP BY CompteNum
+    ORDER BY CompteNum;
+    """,
+    """
+    CREATE OR REPLACE VIEW GrandLivre AS
+    SELECT 
+      CompteNum,
+      Debit,
+      Credit,
+      Solde
+    FROM Balance
+    LEFT JOIN pcg
+    USING (CompteNum)
+    WHERE pcg.TypeCompte = 'Compte de résultat'
+    ORDER BY CompteNum
+    """,
+    """
+    CREATE OR REPLACE VIEW Bilan AS
+    SELECT 
+      CompteNum,
+      Debit,
+      Credit,
+      Solde
+    FROM Balance
+    LEFT JOIN pcg
+    USING (CompteNum)
+    WHERE pcg.TypeCompte = 'Bilan'
+    ORDER BY CompteNum
+    """,
+    """
+    CREATE OR REPLACE VIEW Charges AS
+    SELECT CompteNum, Solde AS Charges
+    FROM Balance
+    WHERE LEFT(CompteNum, 1) = '6';
     """
 ]
 
