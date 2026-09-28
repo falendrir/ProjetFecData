@@ -77,7 +77,7 @@ fec_analyse = import_fec("data/FEC_EXEMPLE_20250630.txt")
 fec_convert = convert_date_float(fec_analyse)
 fec_controle = controle_debit_credit(fec_convert)
 
-con = duckdb.connect("fec.duckdb")  # connexion en mémoire (ou "data/fec.duckdb" pour persister)
+con = duckdb.connect("data/fec.duckdb")  # connexion en mémoire (ou "data/fec.duckdb" pour persister)
 
 requetes = [
     """
@@ -155,6 +155,6 @@ for requete in requetes:
     con.execute(requete)
 
 print("Données nettoyées injectées avec succès dans DuckDB :")
-print(con.execute("SELECT * FROM fec").fetchall())
+print(con.execute("SELECT * FROM raw_fec").fetchall())
 
 con.close()
