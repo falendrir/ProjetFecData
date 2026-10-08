@@ -77,7 +77,7 @@ def controle_debit_credit(fec_file):
     return fec_file
 
 
-def transform_fec_sql(fec_file):
+def transform_fec_sql(fec_file, nom_fichier=""):
     con = duckdb.connect(str(DB_PATH))
 
     requetes = [
@@ -190,6 +190,9 @@ def transform_fec_sql(fec_file):
     for requete in requetes:
         con.execute(requete)
 
+    # Fichier d'origine et date de chargement, affichés dans l'en-tête du dashboard
+    con.execute("CREATE OR REPLACE TABLE Source AS SELECT ? AS Fichier, localtimestamp AS DateTransformation", [nom_fichier])
+
     con.close()
 
     return fec_file
@@ -203,6 +206,6 @@ def all_transform(fec_path, progress=lambda frac, msg="": None):
     progress(0.6, "Contrôle des débits et crédits...")
     fec_controle = controle_debit_credit(fec_convert)
     progress(0.8, "Transformation en SQL...")
-    fec_sql = transform_fec_sql(fec_controle)
+    fec_sql = transform_fec_sql(fec_controle, Path(fec_path).name)
     progress(1.0, "Terminé")
     return fec_sql

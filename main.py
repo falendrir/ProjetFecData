@@ -1,5 +1,7 @@
 import streamlit as st
 
+st.set_page_config(page_title="FEC Data", layout="wide")
+
 generation = st.Page(
     "pages/generation_fec.py", title="Génération FEC", icon=":material/receipt_long:", default=True
 )
