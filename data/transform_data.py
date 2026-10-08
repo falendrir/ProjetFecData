@@ -3,9 +3,13 @@ from charset_normalizer import detect
 import csv
 from decimal import Decimal
 import duckdb
+from pathlib import Path
 
 
 CONFIDENCE_THRESHOLD = 0.7
+
+# Chemin absolu : la base est trouvée quel que soit le dossier de lancement
+DB_PATH = Path(__file__).parent / "fec.duckdb"
 
 #Fonction de détection de l'encodage du fichier pour s'adapter aux différents formats
 def find_encoding(fec_path):
@@ -74,7 +78,7 @@ def controle_debit_credit(fec_file):
 
 
 def transform_fec_sql(fec_file):
-    con = duckdb.connect("data/fec.duckdb")  # connexion en mémoire (ou "data/fec.duckdb" pour persister)
+    con = duckdb.connect(str(DB_PATH))
 
     requetes = [
         """
