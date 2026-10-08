@@ -1,21 +1,22 @@
+import time
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
 import streamlit as st
 
-from fec_generator import (
+from data.fec_generator import (
     ParametresFEC,
     controler_equilibre,
     fec_vers_texte,
     generer_fec,
     nom_fichier_fec,
 )
+from data.transform_data import all_transform
 
-DOSSIER_DATA = Path(__file__).resolve().parent.parent / "data"
+DOSSIER_UPLOADS = Path(__file__).parent / "uploads"
 SEPARATEURS = {"Tabulation": "\t", "Barre verticale (|)": "|", "Point-virgule (;)": ";"}
 
-st.set_page_config(page_title="Génération FEC", page_icon="🧾", layout="wide")
 st.title("Génération d'un FEC")
 st.caption("Crée un fichier des écritures comptables fictif, conforme à l'article A47 A-1 du LPF.")
 
@@ -95,7 +96,7 @@ if "fec" in st.session_state:
     st.dataframe(fec, width="stretch", hide_index=True, height=400)
 
     contenu = fec_vers_texte(fec, st.session_state["fec_sep"])
-    col_dl, col_save = st.columns(2)
+    col_dl, col_save, col_load = st.columns(3)
     with col_dl:
         st.download_button(
             f"Télécharger {nom}",
@@ -104,8 +105,34 @@ if "fec" in st.session_state:
             mime="text/plain",
             type="primary",
         )
+    chemin = DOSSIER_UPLOADS / nom
     with col_save:
-        if st.button(f"Enregistrer dans data/{nom}"):
-            DOSSIER_DATA.mkdir(exist_ok=True)
-            (DOSSIER_DATA / nom).write_bytes(contenu.encode("utf-8"))
-            st.success(f"Fichier enregistré : data/{nom}")
+        enregistrer = st.button("Enregistrer dans uploads")
+    with col_load:
+        charger = st.button("Enregistrer et transformer", help="Charge le FEC dans DuckDB pour le dashboard et les états.")
+
+    if enregistrer or charger:
+        DOSSIER_UPLOADS.mkdir(exist_ok=True)
+        chemin.write_bytes(contenu.encode("utf-8"))
+        st.success(f"Fichier enregistré : {chemin}")
+
+    if charger:
+        debut = time.perf_counter()
+        with st.status("Transformation en cours...", expanded=True) as status:
+            barre = st.progress(0)
+
+            def maj(frac, msg=""):
+                barre.progress(frac, text=msg)
+
+            try:
+                st.session_state["resultat"] = all_transform(chemin, progress=maj)
+            except Exception as e:
+                status.update(label="Erreur pendant la transformation", state="error")
+                st.exception(e)
+            else:
+                duree = time.perf_counter() - debut
+                status.update(
+                    label=f"Transformation terminée en {duree:.1f} s",
+                    state="complete",
+                    expanded=False,
+                )
