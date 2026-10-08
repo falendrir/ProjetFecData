@@ -4,6 +4,10 @@ generation = st.Page(
     "pages/generation_fec.py", title="Génération FEC", icon=":material/receipt_long:", default=True
 )
 
+fichiers = st.Page(
+    "pages/fichiers_generes.py", title="Fichiers générés", icon=":material/folder_delete:"
+)
+
 dashboard = st.Page(
     "pages/dashboard.py", title="dashboard", icon=":material/dashboard:"
 )
@@ -14,7 +18,7 @@ etat = st.Page(
 
 pg = st.navigation(
     {
-        "Chargement des données" : [generation],
+        "Chargement des données" : [generation, fichiers],
         "Analyse" : [dashboard, etat],
     },
     position="sidebar", expanded=True)
