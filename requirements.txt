@@ -1,0 +1,4 @@
+pandas
+duckdb
+charset-normalizer
+streamlit
