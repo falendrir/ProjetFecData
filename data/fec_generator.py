@@ -8,9 +8,13 @@ import random
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
 
 import pandas as pd
 
+
+# Dossier où sont enregistrés les FEC générés
+DOSSIER_UPLOADS = Path(__file__).parent.parent / "pages" / "uploads"
 
 COLONNES_FEC = [
     "JournalCode", "JournalLib", "EcritureNum", "EcritureDate", "CompteNum",

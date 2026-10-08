@@ -1,11 +1,11 @@
 import time
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
 
 import streamlit as st
 
 from data.fec_generator import (
+    DOSSIER_UPLOADS,
     ParametresFEC,
     controler_equilibre,
     fec_vers_texte,
@@ -14,7 +14,6 @@ from data.fec_generator import (
 )
 from data.transform_data import all_transform
 
-DOSSIER_UPLOADS = Path(__file__).parent / "uploads"
 SEPARATEURS = {"Tabulation": "\t", "Barre verticale (|)": "|", "Point-virgule (;)": ";"}
 
 st.title("Génération d'un FEC")
