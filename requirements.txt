@@ -1,0 +1,5 @@
+pandas
+duckdb
+charset-normalizer
+streamlit
+plotly
