@@ -96,20 +96,12 @@ if "fec" in st.session_state:
     st.dataframe(fec, width="stretch", hide_index=True, height=400)
 
     contenu = fec_vers_texte(fec, st.session_state["fec_sep"])
-    col_dl, col_save, col_load = st.columns(3)
-    with col_dl:
-        st.download_button(
-            f"Télécharger {nom}",
-            data=contenu.encode("utf-8"),
-            file_name=nom,
-            mime="text/plain",
-            type="primary",
-        )
+    col_save, col_load = st.columns(2)
     chemin = DOSSIER_UPLOADS / nom
     with col_save:
         enregistrer = st.button("Enregistrer dans uploads")
     with col_load:
-        charger = st.button("Enregistrer et transformer", help="Charge le FEC dans DuckDB pour le dashboard et les états.")
+        charger = st.button("Enregistrer et transformer", type="primary", help="Charge le FEC dans DuckDB pour le dashboard et les états.")
 
     if enregistrer or charger:
         DOSSIER_UPLOADS.mkdir(exist_ok=True)

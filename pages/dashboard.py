@@ -1,11 +1,10 @@
 import duckdb
 import streamlit as st
-from pathlib import Path
+from data.transform_data import DB_PATH
 import plotly.graph_objects as go
 
 st.title("Dashboard")
 
-DB_PATH = Path(__file__).parent.parent / "data/fec.duckdb"  # à adapter à ton projet
 
 with st.container():
     a, b = st.columns(2)
