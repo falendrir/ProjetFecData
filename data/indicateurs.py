@@ -38,12 +38,11 @@ def periodes(debut, fin):
     """{"Exercice": (debut, fin), "T1": (...), ...} : trimestres comptés depuis le début d'exercice."""
     resultat = {"Exercice": (debut, fin)}
     premier = date(debut.year, debut.month, 1)
-    for i in range(4):
-        d = _ajouter_mois(premier, 3 * i)
-        if d > fin:
-            break
+    i = 0
+    while (d := _ajouter_mois(premier, 3 * i)) <= fin:
         f = min(_ajouter_mois(premier, 3 * (i + 1)).toordinal() - 1, fin.toordinal())
         resultat[f"T{i + 1}"] = (max(d, debut), date.fromordinal(f))
+        i += 1
     return resultat
 
 
