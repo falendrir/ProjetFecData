@@ -1,5 +1,5 @@
 pandas
 duckdb
 charset-normalizer
-streamlit
+streamlit>=1.46
 plotly

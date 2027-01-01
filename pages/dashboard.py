@@ -124,7 +124,7 @@ if infos["desequilibrees"]:
     meta.append(f"<span class='db-badge alerte'>{infos['desequilibrees']} écritures déséquilibrées</span>")
 else:
     meta.append("<span class='db-badge'>✓ Écritures équilibrées</span>")
-libelle_periode = "Exercice" if periode == "Exercice" else f"Trimestre {periode[1]}"
+libelle_periode = "Exercice" if periode == "Exercice" else f"Trimestre {periode[1:]}"
 with col_titre:
     st.html(f"""
     <div class="db">
