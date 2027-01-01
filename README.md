@@ -18,8 +18,6 @@ pip install -r requirements.txt
 
 Sous Windows, activez l'environnement avec `.venv\Scripts\activate`.
 
-> **Version de Streamlit** : il faut Streamlit 1.49 ou plus récent. `requirements.txt` accepte à partir de la 1.46, mais les pages « Génération FEC » et « Fichiers générés » échouent avec les versions 1.46 à 1.48. Une installation neuve récupère une version récente ; sinon, lancez `pip install -U streamlit`.
-
 ## Lancement
 
 ```bash
